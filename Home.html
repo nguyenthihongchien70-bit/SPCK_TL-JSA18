@@ -1,209 +1,199 @@
 <!doctype html>
 <html lang="vi">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TeknoloJ - Trang chủ</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <style>
-      .product-card {
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-        border-radius: 12px;
-        overflow: hidden;
-      }
-      .product-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08) !important;
-      }
-      .product-img-wrap {
-        background-color: #f8f9fa;
-        height: 210px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 1.25rem;
-      }
-      .product-img {
-        max-height: 100%;
-        max-width: 100%;
-        object-fit: contain;
-      }
-      
-    </style>
-  </head>
-  <body class="bg-light">
+    <link rel="stylesheet" href="Home.css">
+</head>
+
+<body class="bg-light">
     <nav class="navbar sticky-top navbar-expand-lg navbar-dark bg-dark shadow-sm py-2">
-      <div class="container">
-        <a class="navbar-brand fw-bold fs-3 text-primary" href="Home.html">
-          <i class="bi bi-cpu me-1"></i>TeknoloJ
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNavDropdown">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <li class="nav-item"><a class="nav-link active fw-medium" href="Home.html">Trang chủ</a></li>
-            <li class="nav-item"><a class="nav-link" href="Products.html">Sản phẩm</a></li>
-            <li class="nav-item"><a class="nav-link" href="About.html">Giới thiệu</a></li>
-            <li class="nav-item"><a class="nav-link" href="Contact.html">Liên hệ</a></li>
-          </ul>
-          <form class="d-flex me-lg-3 my-2 my-lg-0" action="Products.html">
-            <div class="input-group input-group-sm">
-              <input type="search" class="form-control bg-dark text-white border-secondary" placeholder="Tìm linh kiện, laptop..." />
-              <button class="btn btn-outline-secondary text-light" type="submit"><i class="bi bi-search"></i></button>
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 text-primary" href="Home.html">
+                <i class="bi bi-cpu me-1"></i>TeknoloJ
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active fw-medium" href="Home.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Products.html">Sản phẩm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Liên hệ</a></li>
+                </ul>
+                <form class="d-flex me-lg-3 my-2 my-lg-0" action="Products.html">
+                    <div class="input-group input-group-sm">
+                        <input type="search" class="form-control bg-dark text-white border-secondary"
+                            placeholder="Tìm linh kiện, laptop..." />
+                        <button class="btn btn-outline-secondary text-light" type="submit"><i
+                                class="bi bi-search"></i></button>
+                    </div>
+                </form>
+                <div class="d-flex gap-2">
+                    <a href="Login.html" class="btn btn-outline-light btn-sm px-3">Đăng nhập</a>
+                    <a href="Register.html" class="btn btn-primary btn-sm px-3">Đăng ký</a>
+                </div>
             </div>
-          </form>
-          <div class="d-flex gap-2">
-            <a href="Login.html" class="btn btn-outline-light btn-sm px-3">Đăng nhập</a>
-            <a href="Register.html" class="btn btn-primary btn-sm px-3">Đăng ký</a>
-          </div>
         </div>
-      </div>
     </nav>
 
     <header class="py-5 bg-white border-bottom">
-      <div class="container">
-        <div class="row align-items-center gy-4">
-          <div class="col-lg-6 text-start" data-aos="fade-right">
-            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3 fw-semibold">
-              Chính hãng • Giá tốt • Bảo hành uy tín
-            </span>
-            <h1 class="display-5 fw-bold text-dark mb-3">Mua sắm thiết bị điện tử dễ dàng hơn</h1>
-            <p class="lead text-secondary mb-4 fs-6">
-              Cung cấp PC Gaming, Laptop và linh kiện máy tính chính hãng với mức giá cạnh tranh cùng hỗ trợ kỹ thuật tận tâm.
-            </p>
-            <div class="d-flex flex-wrap gap-2">
-              <a href="#Products" class="btn btn-primary btn-lg rounded-pill px-4 fs-6">Khám phá sản phẩm</a>
-              <a href="Register.html" class="btn btn-outline-secondary btn-lg rounded-pill px-4 fs-6">Tạo tài khoản mới</a>
+        <div class="container">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-6 text-start" data-aos="fade-right">
+                    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3 fw-semibold">
+                        Chính hãng • Giá tốt • Bảo hành uy tín
+                    </span>
+                    <h1 class="display-5 fw-bold text-dark mb-3">Mua sắm thiết bị điện tử dễ dàng hơn</h1>
+                    <p class="lead text-secondary mb-4 fs-6">
+                        Cung cấp PC Gaming, Laptop và linh kiện máy tính chính hãng với mức giá cạnh tranh cùng hỗ trợ
+                        kỹ thuật tận tâm.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#Products" class="btn btn-primary btn-lg rounded-pill px-4 fs-6">Khám phá sản phẩm</a>
+                        <a href="Register.html" class="btn btn-outline-secondary btn-lg rounded-pill px-4 fs-6">Tạo tài
+                            khoản mới</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center" data-aos="fade-left">
+                    <img src="https://png.pngtree.com/png-clipart/20241127/original/pngtree-internet-technology-background-vector-cartoon-material-png-image_17325483.png"
+                        alt="Thiết bị công nghệ" class="img-fluid" style="max-height: 340px" />
+                </div>
             </div>
-          </div>
-          <div class="col-lg-6 text-center" data-aos="fade-left">
-            <img
-              src="https://png.pngtree.com/png-clipart/20241127/original/pngtree-internet-technology-background-vector-cartoon-material-png-image_17325483.png"
-              alt="Thiết bị công nghệ"
-              class="img-fluid"
-              style="max-height: 340px"
-            />
-          </div>
         </div>
-      </div>
     </header>
 
     <section class="bg-white border-bottom py-3" data-aos="fade-up">
-      <div class="container">
-        <div class="row text-center g-3 text-secondary small">
-          <div class="col-md-4"><i class="bi bi-shield-check text-primary fs-5 me-2 align-middle"></i><span>100% Linh kiện chính hãng</span></div>
-          <div class="col-md-4"><i class="bi bi-truck text-primary fs-5 me-2 align-middle"></i><span>Giao hàng nhanh toàn quốc</span></div>
-          <div class="col-md-4"><i class="bi bi-headset text-primary fs-5 me-2 align-middle"></i><span>Tư vấn cấu hình miễn phí</span></div>
+        <div class="container">
+            <div class="row text-center g-3 text-secondary small">
+                <div class="col-md-4"><i class="bi bi-shield-check text-primary fs-5 me-2 align-middle"></i><span>100%
+                        Linh kiện chính hãng</span></div>
+                <div class="col-md-4"><i class="bi bi-truck text-primary fs-5 me-2 align-middle"></i><span>Giao hàng
+                        nhanh toàn quốc</span></div>
+                <div class="col-md-4"><i class="bi bi-headset text-primary fs-5 me-2 align-middle"></i><span>Tư vấn cấu
+                        hình miễn phí</span></div>
+            </div>
         </div>
-      </div>
     </section>
 
     <section class="py-5" id="Products">
-      <div class="container">
-        <div class="d-flex justify-content-between align-items-end mb-4" data-aos="fade-up">
-          <div>
-            <h2 class="fw-bold mb-1">Sản phẩm nổi bật</h2>
-            <p class="text-muted mb-0 small">Các mẫu linh kiện và máy tính được quan tâm nhất</p>
-          </div>
-          <a href="Products.html" class="text-decoration-none fw-semibold small">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-end mb-4" data-aos="fade-up">
+                <div>
+                    <h2 class="fw-bold mb-1">Sản phẩm nổi bật</h2>
+                    <p class="text-muted mb-0 small">Các mẫu linh kiện và máy tính được quan tâm nhất</p>
+                </div>
+                <a href="Products.html" class="text-decoration-none fw-semibold small">Xem tất cả <i
+                        class="bi bi-arrow-right"></i></a>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="50">
+                    <div class="card h-100 shadow-sm border-0 product-card position-relative">
+                        <span class="badge bg-danger position-absolute top-0 start-0 m-3">Hết hàng</span>
+                        <div class="product-img-wrap">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxvDCs2RnzFjqy5MmLDBh-P9-45eIEhr_bfJ0qBtZlrw&s=10"
+                                class="product-img" alt="RTX-5090" />
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fs-6 fw-semibold product-title">Card Đồ Họa GeForce RTX-5090</h5>
+                            <p class="text-muted fw-bold mt-auto mb-3">Liên hệ</p>
+                            <button class="btn btn-outline-secondary btn-sm w-100" disabled>Tạm hết hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card h-100 shadow-sm border-0 product-card position-relative">
+                        <span class="badge bg-success position-absolute top-0 start-0 m-3">Sẵn hàng</span>
+                        <div class="product-img-wrap">
+                            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTXuUtTMRm2wifVO-Qx2KGTklro4PRyAFtgzZ40mgsZkVecGDpQK4PbBnsu5ndrkEP7sLm6aTOwe_vY8VyS4pjctBgmG6kk83feTPx1IyVv1SvJalqj5HqV8sDNJqMZzEzYAzUq0HQgIw&usqp=CAc"
+                                class="product-img" alt="ASUS ROG Strix G16" />
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fs-6 fw-semibold product-title">ASUS ROG Strix G16 (2025)</h5>
+                            <p class="text-primary fw-bold fs-5 mt-auto mb-3">53.990.000 đ</p>
+                            <a href="Product.html" class="btn btn-primary btn-sm w-100 fw-medium">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
+                    <div class="card h-100 shadow-sm border-0 product-card position-relative">
+                        <span class="badge bg-success position-absolute top-0 start-0 m-3">Sẵn hàng</span>
+                        <div class="product-img-wrap">
+                            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSUR7_994dNxN4m9Dl-TOoajbS6KqfnsycY73UnKIMGw-NpDT6YgYkmhiC9eJzTFpbE2_P6_Q14nhztvYMK8oaA2vSOGEKyhChpxZBi9JUwwVaorEAXPLNhncRKHwYrskZe--8UQX5B&usqp=CAc"
+                                class="product-img" alt="PC Gaming" />
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fs-6 fw-semibold product-title">PC GAMING CORE I5 10400F | RAM 8G |
+                                GTX 750Ti</h5>
+                            <p class="text-primary fw-bold fs-5 mt-auto mb-3">10.970.000 đ</p>
+                            <a href="Product.html" class="btn btn-primary btn-sm w-100 fw-medium">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card h-100 shadow-sm border-0 product-card position-relative">
+                        <span class="badge bg-success position-absolute top-0 start-0 m-3">Sẵn hàng</span>
+                        <div class="product-img-wrap">
+                            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSHCTpKcpFxAxBdQULW0a6bs_MmI4tPTjTxLOQ6_O0j13YVWcLNplfIHTHsEI-7-Car54uX9gIUxTRArBsCIicX6Qj_Hrae-YkjS6pqZuPPGJIDEjAFIYzoE81-FxQsywpZzpHWvw&usqp=CAc"
+                                class="product-img" alt="CPU Intel Core i9" />
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fs-6 fw-semibold product-title">CPU Intel Core i9 14900K | 6.0GHz, 24
+                                Cores</h5>
+                            <p class="text-primary fw-bold fs-5 mt-auto mb-3">14.090.000 đ</p>
+                            <a href="Product.html" class="btn btn-primary btn-sm w-100 fw-medium">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="Products.html" class="btn btn-outline-primary px-4 rounded-pill">Xem toàn bộ danh mục</a>
+            </div>
         </div>
-
-        <div class="row g-4">
-          <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="50">
-            <div class="card h-100 shadow-sm border-0 product-card position-relative">
-              <span class="badge bg-danger position-absolute top-0 start-0 m-3">Hết hàng</span>
-              <div class="product-img-wrap">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxvDCs2RnzFjqy5MmLDBh-P9-45eIEhr_bfJ0qBtZlrw&s=10" class="product-img" alt="RTX-5090" />
-              </div>
-              <div class="card-body d-flex flex-column">
-                <h5 class="card-title fs-6 fw-semibold product-title">Card Đồ Họa GeForce RTX-5090</h5>
-                <p class="text-muted fw-bold mt-auto mb-3">Liên hệ</p>
-                <button class="btn btn-outline-secondary btn-sm w-100" disabled>Tạm hết hàng</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-            <div class="card h-100 shadow-sm border-0 product-card position-relative">
-              <span class="badge bg-success position-absolute top-0 start-0 m-3">Sẵn hàng</span>
-              <div class="product-img-wrap">
-                <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTXuUtTMRm2wifVO-Qx2KGTklro4PRyAFtgzZ40mgsZkVecGDpQK4PbBnsu5ndrkEP7sLm6aTOwe_vY8VyS4pjctBgmG6kk83feTPx1IyVv1SvJalqj5HqV8sDNJqMZzEzYAzUq0HQgIw&usqp=CAc" class="product-img" alt="ASUS ROG Strix G16" />
-              </div>
-              <div class="card-body d-flex flex-column">
-                <h5 class="card-title fs-6 fw-semibold product-title">ASUS ROG Strix G16 (2025)</h5>
-                <p class="text-primary fw-bold fs-5 mt-auto mb-3">53.990.000 đ</p>
-                <a href="Product.html" class="btn btn-primary btn-sm w-100 fw-medium">Xem chi tiết</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
-            <div class="card h-100 shadow-sm border-0 product-card position-relative">
-              <span class="badge bg-success position-absolute top-0 start-0 m-3">Sẵn hàng</span>
-              <div class="product-img-wrap">
-                <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSUR7_994dNxN4m9Dl-TOoajbS6KqfnsycY73UnKIMGw-NpDT6YgYkmhiC9eJzTFpbE2_P6_Q14nhztvYMK8oaA2vSOGEKyhChpxZBi9JUwwVaorEAXPLNhncRKHwYrskZe--8UQX5B&usqp=CAc" class="product-img" alt="PC Gaming" />
-              </div>
-              <div class="card-body d-flex flex-column">
-                <h5 class="card-title fs-6 fw-semibold product-title">PC GAMING CORE I5 10400F | RAM 8G | GTX 750Ti</h5>
-                <p class="text-primary fw-bold fs-5 mt-auto mb-3">10.970.000 đ</p>
-                <a href="Product.html" class="btn btn-primary btn-sm w-100 fw-medium">Xem chi tiết</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-            <div class="card h-100 shadow-sm border-0 product-card position-relative">
-              <span class="badge bg-success position-absolute top-0 start-0 m-3">Sẵn hàng</span>
-              <div class="product-img-wrap">
-                <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSHCTpKcpFxAxBdQULW0a6bs_MmI4tPTjTxLOQ6_O0j13YVWcLNplfIHTHsEI-7-Car54uX9gIUxTRArBsCIicX6Qj_Hrae-YkjS6pqZuPPGJIDEjAFIYzoE81-FxQsywpZzpHWvw&usqp=CAc" class="product-img" alt="CPU Intel Core i9" />
-              </div>
-              <div class="card-body d-flex flex-column">
-                <h5 class="card-title fs-6 fw-semibold product-title">CPU Intel Core i9 14900K | 6.0GHz, 24 Cores</h5>
-                <p class="text-primary fw-bold fs-5 mt-auto mb-3">14.090.000 đ</p>
-                <a href="Product.html" class="btn btn-primary btn-sm w-100 fw-medium">Xem chi tiết</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="text-center mt-5" data-aos="fade-up">
-          <a href="Products.html" class="btn btn-outline-primary px-4 rounded-pill">Xem toàn bộ danh mục</a>
-        </div>
-      </div>
     </section>
 
     <footer class="bg-dark text-white pt-5 pb-3 mt-auto">
-      <div class="container">
-        <div class="row g-4 mb-4">
-          <div class="col-md-6" data-aos="fade-up">
-            <h5 class="fw-bold text-primary mb-3">Về TeknoloJ</h5>
-            <p class="text-secondary small pe-md-5">
-              Trang thương mại điện tử chuyên cung cấp thiết bị máy tính, linh kiện điện tử chính hãng với quy trình mua sắm đơn giản và bảo hành minh bạch.
-            </p>
-            <a href="About.html" class="btn btn-outline-light btn-sm">Tìm hiểu thêm</a>
-          </div>
-          <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <h5 class="fw-bold text-primary mb-3">Hỗ trợ khách hàng</h5>
-            <p class="text-secondary small">
-              Cần tư vấn chọn linh kiện hoặc kiểm tra đơn hàng? Đội ngũ kỹ thuật luôn sẵn sàng hỗ trợ bạn.
-            </p>
-            <a href="Contact.html" class="btn btn-outline-light btn-sm">Gửi yêu cầu hỗ trợ</a>
-          </div>
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-md-6" data-aos="fade-up">
+                    <h5 class="fw-bold text-primary mb-3">Về TeknoloJ</h5>
+                    <p class="text-secondary small pe-md-5">
+                        Trang thương mại điện tử chuyên cung cấp thiết bị máy tính, linh kiện điện tử chính hãng với quy
+                        trình mua sắm đơn giản và bảo hành minh bạch.
+                    </p>
+                    <a href="About.html" class="btn btn-outline-light btn-sm">Tìm hiểu thêm</a>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <h5 class="fw-bold text-primary mb-3">Hỗ trợ khách hàng</h5>
+                    <p class="text-secondary small">
+                        Cần tư vấn chọn linh kiện hoặc kiểm tra đơn hàng? Đội ngũ kỹ thuật luôn sẵn sàng hỗ trợ bạn.
+                    </p>
+                    <a href="Contact.html" class="btn btn-outline-light btn-sm">Gửi yêu cầu hỗ trợ</a>
+                </div>
+            </div>
+            <hr class="border-secondary" />
+            <div class="text-center text-secondary small">
+                <p class="mb-0">© 2026 TeknoloJ. Bảo lưu mọi quyền.</p>
+            </div>
         </div>
-        <hr class="border-secondary" />
-        <div class="text-center text-secondary small">
-          <p class="mb-0">© 2026 TeknoloJ. Bảo lưu mọi quyền.</p>
-        </div>
-      </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script>
-      AOS.init({ duration: 500, once: true });
+        AOS.init({ duration: 500, once: true });
     </script>
-  </body>
+</body>
+
 </html>
