@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký - TeknoloJ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+  <nav class="navbar sticky-top navbar-expand-lg navbar-dark bg-dark shadow-sm py-2">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-3 text-primary" href="Home.html">
+        <i class="bi bi-cpu me-1"></i>TeknoloJ
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="Home.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="Products.html">Sản phẩm</a></li>
+          <li class="nav-item"><a class="nav-link" href="About.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact.html">Liên hệ</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="Login.html" class="btn btn-outline-light btn-sm px-3">Đăng nhập</a>
+          <a href="Register.html" class="btn btn-primary btn-sm px-3 fw-medium">Đăng ký</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1 d-flex align-items-center py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-7 col-xl-6" data-aos="fade-up">
+          <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+            <div class="text-center mb-4">
+              <h1 class="h3 fw-bold text-primary mb-1">Tạo tài khoản mới</h1>
+              <p class="text-muted small mb-0">Đăng ký nhanh để mua sắm và theo dõi đơn hàng dễ dàng</p>
+            </div>
+
+            <form>
+              <div class="row g-3">
+                <div class="col-12 col-md-6" data-aos="fade-up" data-aos-delay="50">
+                  <label for="regUser" class="form-label fw-medium small">Tên người dùng</label>
+                  <input id="regUser" type="text" class="form-control rounded-3" placeholder="Ví dụ: minh_tech" required />
+                </div>
+
+                <div class="col-12 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                  <label for="regEmail" class="form-label fw-medium small">Địa chỉ Email</label>
+                  <input id="regEmail" type="email" class="form-control rounded-3" placeholder="name@example.com" required />
+                </div>
+
+                <div class="col-12 col-md-6" data-aos="fade-up" data-aos-delay="150">
+                  <label for="regPass" class="form-label fw-medium small">Mật khẩu</label>
+                  <input id="regPass" type="password" class="form-control rounded-3" placeholder="Ít nhất 6 ký tự" required />
+                </div>
+
+                <div class="col-12 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                  <label for="regConfirm" class="form-label fw-medium small">Xác nhận mật khẩu</label>
+                  <input id="regConfirm" type="password" class="form-control rounded-3" placeholder="Nhập lại mật khẩu" required />
+                </div>
+
+                <div class="col-12 mt-4" data-aos="fade-up" data-aos-delay="250">
+                  <button type="submit" class="btn btn-primary w-100 rounded-3 py-2 fw-semibold">
+                    Tạo tài khoản
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="text-center mt-4">
+              <small class="text-muted">Đã có tài khoản?
+                <a href="Login.html" class="text-primary fw-medium text-decoration-none">Đăng nhập ngay</a>
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-white text-center py-3 mt-auto">
+    <small class="text-secondary">© 2026 TeknoloJ. Bảo lưu mọi quyền.</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 500, once: true });
+  </script>
+</body>
+
+</html>
