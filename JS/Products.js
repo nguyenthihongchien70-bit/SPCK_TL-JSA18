@@ -78,7 +78,7 @@ const products = [
     price: 0,
     type: "Slave",
     img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2wm-Uk9srl6fpXh5Zkf50pAMJvVESO97ZPTxZCCSP8Q&s=10",
-    instock: false
+    inStock: false
   },
   {
     id:11,
@@ -86,7 +86,7 @@ const products = [
     price: 50000000,
     type: "Americano People",
     img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH0P3lMN0T6ctl7W6tAZTwYv53hVtKvZzyAHLifl_mbw&s=10",
-    instock: true
+    inStock: true
   },
   {
     id:12,
@@ -94,7 +94,15 @@ const products = [
     price: 0,
     type: "Slave",
     img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxFoN3ghCAmmQCP1EU6ejbVja5qEeXPFA3MOjTgabKjA&s=10",
-    instock: false,
+    inStock: false,
+  },
+  {
+    id:13,
+    name: 'OPERATOR',
+    price: 49000000,
+    type: "Gun",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQc3-FCr0Z5rDBXS6oOMfJ_bzXiSSclm9Pi4j_pyApjMQ&s=10",
+    inStock: true,
   },
 ];
 
