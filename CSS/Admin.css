@@ -1,0 +1,11 @@
+.sidebar-box {
+      min-height: 75vh;
+    }
+    .admin-thumb {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      padding: 4px;
+    }

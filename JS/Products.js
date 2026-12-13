@@ -1,11 +1,12 @@
-// Danh sách sản phẩm mẫu của cửa hàng TeknoloJ
-const products = [
+// Danh sách sản phẩm mặc định của cửa hàng TeknoloJ
+const defaultProducts = [
   {
     id: 1,
     name: "Card Đồ Họa GeForce RTX-5090 32GB",
     price: 0,
     type: "Linh kiện",
     img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxvDCs2RnzFjqy5MmLDBh-P9-45eIEhr_bfJ0qBtZlrw&s=10",
+    status: "hidden",
     inStock: false
   },
   {
@@ -14,6 +15,7 @@ const products = [
     price: 53990000,
     type: "Laptop",
     img: "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTXuUtTMRm2wifVO-Qx2KGTklro4PRyAFtgzZ40mgsZkVecGDpQK4PbBnsu5ndrkEP7sLm6aTOwe_vY8VyS4pjctBgmG6kk83feTPx1IyVv1SvJalqj5HqV8sDNJqMZzEzYAzUq0HQgIw&usqp=CAc",
+    status: "active",
     inStock: true
   },
   {
@@ -22,6 +24,7 @@ const products = [
     price: 10970000,
     type: "PC Bộ",
     img: "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSUR7_994dNxN4m9Dl-TOoajbS6KqfnsycY73UnKIMGw-NpDT6YgYkmhiC9eJzTFpbE2_P6_Q14nhztvYMK8oaA2vSOGEKyhChpxZBi9JUwwVaorEAXPLNhncRKHwYrskZe--8UQX5B&usqp=CAc",
+    status: "active",
     inStock: true
   },
   {
@@ -30,6 +33,7 @@ const products = [
     price: 14090000,
     type: "Linh kiện",
     img: "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSHCTpKcpFxAxBdQULW0a6bs_MmI4tPTjTxLOQ6_O0j13YVWcLNplfIHTHsEI-7-Car54uX9gIUxTRArBsCIicX6Qj_Hrae-YkjS6pqZuPPGJIDEjAFIYzoE81-FxQsywpZzpHWvw&usqp=CAc",
+    status: "active",
     inStock: true
   },
   {
@@ -38,6 +42,7 @@ const products = [
     price: 12490000,
     type: "Màn hình",
     img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&q=80",
+    status: "active",
     inStock: true
   },
   {
@@ -46,6 +51,7 @@ const products = [
     price: 1890000,
     type: "Phụ kiện",
     img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&q=80",
+    status: "active",
     inStock: true
   },
   {
@@ -54,6 +60,7 @@ const products = [
     price: 2990000,
     type: "Phụ kiện",
     img: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=500&q=80",
+    status: "active",
     inStock: true
   },
   {
@@ -62,6 +69,7 @@ const products = [
     price: 48990000,
     type: "Laptop",
     img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&q=80",
+    status: "active",
     inStock: true
   },
   {
@@ -70,42 +78,64 @@ const products = [
     price: 68990000,
     type: "Laptop",
     img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&q=80",
+    status: "hidden",
     inStock: false
-  },
-  
+  }
 ];
 
-// Lưu mảng sản phẩm vào localStorage để các trang khác (như Product.html) có thể dùng chung
+// Tải danh sách sản phẩm: ưu tiên dữ liệu từ trang Admin, sau đó tới localStorage "products", cuối cùng là mặc định
+function loadCatalogProducts() {
+  try {
+    const adminSaved = JSON.parse(localStorage.getItem("teknoloj_admin_products"));
+    if (Array.isArray(adminSaved) && adminSaved.length > 0) {
+      return adminSaved
+        .filter(item => item.status !== "deleted")
+        .map(item => ({
+          ...item,
+          inStock: item.status === "active" && item.inStock !== false
+        }));
+    }
+  } catch (e) {}
+
+  try {
+    const saved = JSON.parse(localStorage.getItem("products"));
+    if (Array.isArray(saved) && saved.length > 0) {
+      return saved.filter(item => item.status !== "deleted");
+    }
+  } catch (e) {}
+
+  return [...defaultProducts];
+}
+
+const products = loadCatalogProducts();
 localStorage.setItem("products", JSON.stringify(products));
 
-// Lấy các phần tử giao diện cần thao tác
+// Các phần tử giao diện danh sách, nút lọc danh mục, ô tìm kiếm và phân trang
 const loadAll = document.getElementById("loadTable");
 const categoryButtons = document.querySelectorAll("#Products .d-flex.gap-2 button");
 const searchForm = document.querySelector("#Products").previousElementSibling.querySelector("form");
 const searchInput = searchForm.querySelector('input[type="search"]');
 const paginationList = document.querySelector("#Products .pagination");
 
-// Cấu hình phân trang và trạng thái lọc hiện tại
+// Trạng thái lọc và phân trang hiện tại
 const itemsPerPage = 8;
 let currentPage = 1;
 let selectedCategory = "Tất cả";
 let searchKeyword = "";
 let filteredProducts = [...products];
 
-// Vẽ lại thanh phân trang dựa theo tổng số sản phẩm sau khi lọc
+// Vẽ các nút chuyển trang (Trước, 1, 2..., Sau)
 function renderPagination(totalItems) {
   const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
   if (currentPage > totalPages) {
     currentPage = totalPages;
   }
 
-  // Nút "Trước"
   let pageItems = `
     <li class="page-item ${currentPage === 1 ? "disabled" : ""}">
       <a class="page-link" href="#" data-page="prev">Trước</a>
     </li>`;
 
-  // Các nút số trang 1, 2, ...
   for (let p = 1; p <= totalPages; p++) {
     pageItems += `
       <li class="page-item ${p === currentPage ? "active" : ""}">
@@ -113,7 +143,6 @@ function renderPagination(totalItems) {
       </li>`;
   }
 
-  // Nút "Sau"
   pageItems += `
     <li class="page-item ${currentPage === totalPages ? "disabled" : ""}">
       <a class="page-link" href="#" data-page="next">Sau</a>
@@ -122,11 +151,10 @@ function renderPagination(totalItems) {
   paginationList.innerHTML = pageItems;
 }
 
-// Cắt đúng sản phẩm của trang hiện tại và đổ ra lưới Bootstrap
+// Cắt danh sách theo trang hiện tại và hiển thị card sản phẩm
 function renderPageProducts() {
   loadAll.innerHTML = "";
 
-  // Nếu không có sản phẩm nào khớp điều kiện lọc thì báo trống
   if (filteredProducts.length === 0) {
     loadAll.innerHTML = `
       <div class="col-12 text-center py-5">
@@ -136,16 +164,13 @@ function renderPageProducts() {
     return;
   }
 
-  // Tính vị trí bắt đầu và kết thúc cho trang hiện tại
   const start = (currentPage - 1) * itemsPerPage;
   const pageList = filteredProducts.slice(start, start + itemsPerPage);
 
   for (let i = 0; i < pageList.length; i++) {
     const item = pageList[i];
-
-    // Định dạng giá tiền VNĐ hoặc báo "Hết hàng" nếu inStock là false
     const priceText = item.inStock
-      ? `${item.price.toLocaleString("vi-VN")}đ`
+      ? `${Number(item.price).toLocaleString("vi-VN")}đ`
       : "Hết hàng";
 
     loadAll.innerHTML += `
@@ -169,14 +194,13 @@ function renderPageProducts() {
       </div>`;
   }
 
-  // Cập nhật lại phân trang và làm mới hiệu ứng AOS cho các card mới vẽ
   renderPagination(filteredProducts.length);
   if (typeof AOS !== "undefined") {
     AOS.refresh();
   }
 }
 
-// Lọc sản phẩm theo danh mục đang chọn + từ khóa tìm kiếm, rồi quay về trang 1
+// Lọc sản phẩm theo danh mục đang chọn và từ khóa tìm kiếm, đặt lại về trang 1
 function applyFilters() {
   const keyword = searchKeyword.trim().toLowerCase();
 
@@ -195,16 +219,14 @@ function applyFilters() {
   renderPageProducts();
 }
 
-// Gắn sự kiện click cho các nút lọc danh mục
+// Gắn sự kiện lọc khi bấm vào từng nút danh mục
 for (let i = 0; i < categoryButtons.length; i++) {
   categoryButtons[i].addEventListener("click", function () {
-    // Đặt lại tất cả nút về dạng viền xám
     for (let j = 0; j < categoryButtons.length; j++) {
       categoryButtons[j].classList.remove("btn-primary");
       categoryButtons[j].classList.add("btn-outline-secondary");
     }
 
-    // Highlight nút danh mục vừa bấm
     this.classList.remove("btn-outline-secondary");
     this.classList.add("btn-primary");
 
@@ -213,20 +235,20 @@ for (let i = 0; i < categoryButtons.length; i++) {
   });
 }
 
-// Tìm kiếm ngay khi người dùng gõ vào ô tìm kiếm
+// Lọc ngay khi người dùng nhập từ khóa tìm kiếm
 searchInput.addEventListener("input", function () {
   searchKeyword = this.value;
   applyFilters();
 });
 
-// Chặn reload trang khi bấm nút "Tìm" hoặc nhấn Enter trong form
+// Chặn reload trang mặc định khi submit form tìm kiếm
 searchForm.addEventListener("submit", function (e) {
   e.preventDefault();
   searchKeyword = searchInput.value;
   applyFilters();
 });
 
-// Xử lý khi bấm chuyển trang trên thanh phân trang
+// Xử lý chuyển trang khi bấm các nút trên thanh phân trang
 paginationList.addEventListener("click", function (e) {
   const link = e.target.closest("a.page-link");
   if (!link) return;
@@ -252,5 +274,5 @@ paginationList.addEventListener("click", function (e) {
   document.getElementById("Products").scrollIntoView({ behavior: "smooth" });
 });
 
-// Hiển thị danh sách sản phẩm lần đầu khi mở trang
+// Hiển thị danh sách ban đầu
 applyFilters();
