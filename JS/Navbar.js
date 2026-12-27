@@ -13,6 +13,17 @@
     }
   }
 
+  // Đếm tổng số lượng sản phẩm hiện có trong giỏ hàng
+  function getCartTotalQty() {
+    try {
+      const cart = JSON.parse(localStorage.getItem("teknoloj_cart"));
+      if (!Array.isArray(cart)) return 0;
+      return cart.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+    } catch (e) {
+      return 0;
+    }
+  }
+
   // Kiểm tra tài khoản hiện tại có phải Admin không
   function isAdminUser(user) {
     return Boolean(user && String(user.role || "").trim().toLowerCase() === "admin");
@@ -27,7 +38,7 @@
     const currentUser = getCurrentUser();
     const admin = isAdminUser(currentUser);
 
-    // Nếu là Admin thì chèn thêm mục "Trang Admin" vào menu; nếu không phải Admin thì gỡ bỏ nếu đã tồn tại
+    // Chèn mục "Trang Admin" nếu là Admin
     if (navList) {
       const existingAdminItem = document.getElementById("navAdminItem");
       if (admin && !existingAdminItem) {
@@ -42,19 +53,34 @@
       }
     }
 
-    // Thay cụm nút Đăng nhập/Đăng ký bằng tên người dùng, nút Admin (nếu có) và nút Đăng xuất khi đã đăng nhập
+    // Lấy vùng chứa nút bên phải Navbar và thêm nút Giỏ hàng (kèm số lượng)
     const authContainer = navCollapse.querySelector(":scope > div.d-flex");
-    if (!authContainer || !currentUser) return;
+    if (!authContainer) return;
+
+    const cartQty = getCartTotalQty();
+    const cartBtnHtml = `
+      <a href="Cart.html" class="btn btn-outline-primary btn-sm px-2 position-relative" title="Giỏ hàng">
+        <i class="bi bi-cart3"></i>
+        <span id="navCartBadge" class="badge bg-danger rounded-pill ms-1">${cartQty}</span>
+      </a>
+    `;
+
+    if (!currentUser) {
+      if (!document.getElementById("navCartBadge")) {
+        authContainer.insertAdjacentHTML("afterbegin", cartBtnHtml);
+      }
+      return;
+    }
 
     authContainer.innerHTML = `
-      <span class="navbar-text text-light small me-2 d-flex align-items-center">
+      ${cartBtnHtml}
+      <span class="navbar-text text-light small me-1 d-flex align-items-center">
         <i class="bi bi-person-circle me-1 text-primary"></i>${currentUser.username}
       </span>
       ${admin ? '<a href="Admin.html" class="btn btn-warning btn-sm px-3 fw-medium">Admin</a>' : ""}
       <button type="button" class="btn btn-outline-light btn-sm px-3" id="navLogoutBtn">Đăng xuất</button>
     `;
 
-    // Gắn sự kiện đăng xuất để xóa phiên đăng nhập và đưa về Login.html
     const logoutBtn = document.getElementById("navLogoutBtn");
     if (logoutBtn) {
       logoutBtn.addEventListener("click", function () {
@@ -65,7 +91,6 @@
     }
   }
 
-  // Chạy renderNavbarAuth ngay khi DOM sẵn sàng
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", renderNavbarAuth);
   } else {

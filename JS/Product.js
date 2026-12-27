@@ -11,6 +11,37 @@ function isLoggedInUser() {
   }
 }
 
+// Thêm sản phẩm vào giỏ hàng ("teknoloj_cart")
+function addItemToCart(item, qty) {
+  const CART_KEY = "teknoloj_cart";
+  let cart = [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem(CART_KEY));
+    if (Array.isArray(parsed)) cart = parsed;
+  } catch (e) {}
+
+  const addQty = Math.max(1, Number(qty) || 1);
+  const idx = cart.findIndex((c) => String(c.id) === String(item.id));
+  if (idx !== -1) {
+    cart[idx].qty = (Number(cart[idx].qty) || 0) + addQty;
+  } else {
+    cart.push({
+      id: item.id,
+      name: item.name,
+      type: item.type || "Sản phẩm",
+      price: Number(item.price) || 0,
+      img: item.img || "",
+      qty: addQty
+    });
+  }
+
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  const badge = document.getElementById("navCartBadge");
+  if (badge) {
+    badge.textContent = cart.reduce((sum, c) => sum + (Number(c.qty) || 0), 0);
+  }
+}
+
 // Gom danh sách sản phẩm từ các nguồn trong localStorage (bỏ sản phẩm đã xóa)
 function getAllStoreProducts() {
   const keys = ["teknoloj_admin_products", "products", "ForUser"];
@@ -106,10 +137,14 @@ function renderProductDetail() {
       btnBuyNow.disabled = true;
       btnBuyNow.textContent = "Tạm hết hàng";
     } else {
+      btnBuyNow.innerHTML = '<i class="bi bi-cart-plus me-1"></i>Thêm vào giỏ hàng';
       btnBuyNow.addEventListener("click", function () {
         const qtyInput = document.getElementById("detailQty");
         const qty = Math.max(1, Number(qtyInput ? qtyInput.value : 1) || 1);
-        alert(`Đã ghi nhận yêu cầu mua ${qty} x "${item.name}" tại TeknoloJ!`);
+        addItemToCart(item, qty);
+        if (confirm(`Đã thêm ${qty} x "${item.name}" vào giỏ hàng! Bạn có muốn chuyển sang trang Giỏ hàng ngay không?`)) {
+          window.location.href = "Cart.html";
+        }
       });
     }
   }
@@ -127,7 +162,6 @@ window.guardProductDetailLink = function (event, anchorEl) {
   return true;
 };
 
-// Gắn bộ kiểm tra đăng nhập cho tất cả liên kết dẫn tới Product.html
 function bindDetailLinksGuard() {
   const links = document.querySelectorAll('a[href^="Product.html"]');
   links.forEach((a) => {
@@ -137,7 +171,6 @@ function bindDetailLinksGuard() {
   });
 }
 
-// Khởi tạo trang chi tiết hoặc gắn chốt chặn khi đang ở trang danh sách
 function setupProductDetailPage() {
   const isProductPage = window.location.pathname.toLowerCase().endsWith("product.html");
   if (isProductPage) {
