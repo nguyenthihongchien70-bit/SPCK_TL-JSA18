@@ -402,6 +402,114 @@ if (accountForm) {
     if (accountModal) accountModal.hide();
   });
 }
+// Lấy tên đăng nhập / email của tài khoản đang đăng nhập để chặn tự xóa nhầm
+function getCurrentSessionAccount() {
+  const keys = ["currentUser", "teknoloj_current_admin"];
+  for (const key of keys) {
+    try {
+      const data = JSON.parse(localStorage.getItem(key));
+      if (data && (data.username || data.email)) return data;
+    } catch (e) {}
+  }
+  return null;
+}
+
+// Lưu thay đổi tài khoản sang cả "teknoloj_admin_accounts" và "users" (có hỗ trợ lọc bỏ tài khoản đã xóa)
+function saveAdminAccounts(removedAccount = null) {
+  localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(adminAccounts));
+
+  let usersList = readJsonArray("users");
+  if (removedAccount) {
+    const rUser = String(removedAccount.username || "").trim().toLowerCase();
+    const rEmail = String(removedAccount.email || "").trim().toLowerCase();
+    usersList = usersList.filter(
+      (u) =>
+        String(u.username || "").trim().toLowerCase() !== rUser &&
+        (!rEmail || String(u.email || "").trim().toLowerCase() !== rEmail)
+    );
+  }
+
+  adminAccounts.forEach((acc) => {
+    const idx = usersList.findIndex(
+      (u) =>
+        String(u.username || "").trim().toLowerCase() === String(acc.username || "").trim().toLowerCase() ||
+        String(u.email || "").trim().toLowerCase() === String(acc.email || "").trim().toLowerCase()
+    );
+    if (idx !== -1) {
+      usersList[idx] = {
+        ...usersList[idx],
+        username: acc.username,
+        email: acc.email,
+        role: acc.role,
+        active: acc.active
+      };
+    }
+  });
+  localStorage.setItem("users", JSON.stringify(usersList));
+}
+
+// Vẽ bảng danh sách tài khoản trên trang Admin
+function renderAdminAccounts() {
+  if (!adminAccountsBody) return;
+  if (adminAccounts.length === 0) {
+    adminAccountsBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Không có tài khoản nào.</td></tr>';
+    return;
+  }
+
+  adminAccountsBody.innerHTML = adminAccounts.map(acc => `
+    <tr>
+      <td class="fw-semibold">#${acc.id}</td>
+      <td class="fw-medium">${acc.username}</td>
+      <td>${acc.email}</td>
+      <td><span class="badge ${acc.role === "Admin" ? "bg-dark" : "bg-secondary-subtle text-secondary"}">${acc.role}</span></td>
+      <td>
+        <button type="button" class="btn btn-sm ${acc.active ? "btn-success-subtle text-success" : "btn-danger-subtle text-danger"} border-0 fw-medium" onclick="toggleAccountStatus(${acc.id})">
+          ${acc.active ? "Hoạt động" : "Bị khóa"}
+        </button>
+      </td>
+      <td class="text-end text-nowrap">
+        <button type="button" class="btn btn-outline-primary btn-sm me-1" onclick="editAccount(${acc.id})" title="Sửa tài khoản">
+          <i class="bi bi-pencil"></i>
+        </button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="deleteAccountPermanently(${acc.id})" title="Xóa hoàn toàn tài khoản">
+          <i class="bi bi-trash-fill"></i>
+        </button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+// Xóa hoàn toàn tài khoản khỏi danh sách và localStorage sau khi xác nhận
+window.deleteAccountPermanently = function (id) {
+  const acc = adminAccounts.find(a => a.id === id);
+  if (!acc) return;
+
+  const session = getCurrentSessionAccount();
+  const isSameAsCurrent = session && (
+    (session.username && String(session.username).trim().toLowerCase() === String(acc.username || "").trim().toLowerCase()) ||
+    (session.email && String(session.email).trim().toLowerCase() === String(acc.email || "").trim().toLowerCase())
+  );
+  if (isSameAsCurrent) {
+    alert("Không thể xóa tài khoản đang đăng nhập!");
+    return;
+  }
+
+  const isAdminAcc = String(acc.role || "").trim().toLowerCase() === "admin";
+  const adminCount = adminAccounts.filter(a => String(a.role || "").trim().toLowerCase() === "admin").length;
+  if (isAdminAcc && adminCount <= 1) {
+    alert("Phải giữ lại ít nhất một tài khoản Admin trong hệ thống!");
+    return;
+  }
+
+  const confirmed = confirm(
+    `Bạn có chắc chắn muốn XÓA HOÀN TOÀN tài khoản "${acc.username}" (#${acc.id}) không? Hành động này không thể hoàn tác!`
+  );
+  if (!confirmed) return;
+
+  adminAccounts = adminAccounts.filter(a => a.id !== id);
+  saveAdminAccounts(acc);
+  renderAdminAccounts();
+};
 
 // Hiển thị dữ liệu sản phẩm và tài khoản lần đầu khi mở trang Admin
 renderAdminProducts();
